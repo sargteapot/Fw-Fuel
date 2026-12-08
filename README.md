@@ -20,3 +20,6 @@ Native updater adapted from FW Sales Tracker; trusted HTTPS redirect allowlist, 
 
 ## v0.6-alpha
 Remove distance since last fuel from the dashboard: no live vehicle tracking. Keep elapsed calendar days, last fill date, amount and location. Existing odometer history and recorded distances remain unchanged.
+
+## v0.7-alpha
+GPS moved to top of new fill; automatic foreground-only fix when already permitted. Accurate named stops are remembered locally (within 100 m, max reported uncertainty 75 m; ambiguity rejected), shared across vehicles, included in JSON backups. Manual text is not overwritten. New fills default to full, existing statuses unchanged. Partial fill gauge optionally records estimated post-fill percentage, independent of volume/economy. CSV includes level and GPS accuracy. Imported high-precision prices remain editable. Simulated matching and migration tested; physical-device GPS and UI tests pending.
