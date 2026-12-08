@@ -23,3 +23,6 @@ Remove distance since last fuel from the dashboard: no live vehicle tracking. Ke
 
 ## v0.7-alpha
 GPS moved to top of new fill; automatic foreground-only fix when already permitted. Accurate named stops are remembered locally (within 100 m, max reported uncertainty 75 m; ambiguity rejected), shared across vehicles, included in JSON backups. Manual text is not overwritten. New fills default to full, existing statuses unchanged. Partial fill gauge optionally records estimated post-fill percentage, independent of volume/economy. CSV includes level and GPS accuracy. Imported high-precision prices remain editable. Simulated matching and migration tested; physical-device GPS and UI tests pending.
+
+## v0.8-alpha
+Optional per-vehicle combined fuel tank capacity in litres. Gauge design unchanged; recorded post-fill percentage can show estimated litres and available tank space. Dashboard includes theoretical range immediately after last fill based on recorded economy, not current range or live fuel level. Full-to-full economy unchanged. Missing capacity and unknown levels stay unknown; JSON persists capacity and CSV exports it. Simulated capacity, migration, and gauge preservation checks passed; device QA pending.
