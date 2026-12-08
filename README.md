@@ -32,3 +32,6 @@ Tank-balance consumption: previous recorded post-fill contents + all intervening
 
 ## v0.10-alpha
 Optional independent pump number for fuel and AdBlue, visible in history and included in JSON/CSV. Older records migrate to empty pump values. No private fleet records in the repository. Tested schema migration and separate pump fields; device QA pending.
+
+## v0.11-alpha
+Separate optional AdBlue tank capacity visible when AdBlue is enabled, preserved when disabled. AdBlue gauge estimates litres/space, independent tank-balance consumption, history and CSV; no diesel capacity applied to AdBlue. Existing entries without capacity use the configured AdBlue capacity; full-to-full remains independent. No assumed capacity. Simulated migration and consumption tests passed; device QA pending.
