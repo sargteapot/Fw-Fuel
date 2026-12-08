@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' }
+android {
+ namespace 'nz.co.fordwalls.fwfuel'
+ compileSdk 35
+ defaultConfig { applicationId 'nz.co.fordwalls.fwfuel'; minSdk 26; targetSdk 34; versionCode 1; versionName '0.1-alpha' }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
