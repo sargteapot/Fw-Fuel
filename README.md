@@ -17,3 +17,6 @@ Combined fuel and AdBlue visits share date, location, odometer and notes; fluid 
 
 ## v0.5-alpha
 Native updater adapted from FW Sales Tracker; trusted HTTPS redirect allowlist, alpha release channel, checksum and package/version/certificate checks, explicit install permission, nonexported cache-only FileProvider, atomic private pre-update recovery export, and automatic check opt-out. Previous app versions still open the browser for this one transitional update. Since last fuel shows local calendar days, date, amount and distance only when a newer odometer reading exists. No live odometer inference. Real-device update QA pending.
+
+## v0.6-alpha
+Remove distance since last fuel from the dashboard: no live vehicle tracking. Keep elapsed calendar days, last fill date, amount and location. Existing odometer history and recorded distances remain unchanged.
