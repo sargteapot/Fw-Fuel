@@ -11,3 +11,6 @@ Before distributing the first production APK, configure repository Actions secre
 
 ## FW app baseline for future projects
 Include automatic version checks and manual check control, consistent package ID and permanent signing, a versioned signed release pipeline, offline functionality where possible, private backups and import/export from the first build. Never commit personal user data or signing secrets.
+
+## v0.4-alpha
+Combined fuel and AdBlue visits share date, location, odometer and notes; fluid amounts, prices, tank states and record IDs remain independent. AdBlue can be enabled or disabled per vehicle; existing AdBlue history is preserved when disabled. Older backups migrate with AdBlue enabled if that vehicle already has AdBlue entries, otherwise disabled. Dashboard displays separately labelled historical economy, distance and interval cost estimates when measured full-to-full results are unavailable. Historical records are not silently assumed to be full fills. Import replaces matching IDs only with user approval. Tested JavaScript syntax, old-record migration and simulated submissions for each fluid combination; real-device testing is pending.
