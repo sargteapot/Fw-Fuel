@@ -26,3 +26,6 @@ GPS moved to top of new fill; automatic foreground-only fix when already permitt
 
 ## v0.8-alpha
 Optional per-vehicle combined fuel tank capacity in litres. Gauge design unchanged; recorded post-fill percentage can show estimated litres and available tank space. Dashboard includes theoretical range immediately after last fill based on recorded economy, not current range or live fuel level. Full-to-full economy unchanged. Missing capacity and unknown levels stay unknown; JSON persists capacity and CSV exports it. Simulated capacity, migration, and gauge preservation checks passed; device QA pending.
+
+## v0.9-alpha
+Tank-balance consumption: previous recorded post-fill contents + all intervening fuel purchases − ending recorded contents. Uses odometer distance and capacity; weighted nonoverlapping interval average, clearly labelled estimated where a partial gauge endpoint is used. Existing full-to-full statistics remain independent. Reject negative/nonpositive balances, implausible ending fill and capacity changes; no inferred live fuel. Capacity saved per new fuel entry, older entries fall back to configured capacity. History and CSV show interval results. Simulated tests for partial, full, missing gauge readings, and invalid balances passed. Device QA pending.
