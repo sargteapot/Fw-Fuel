@@ -29,3 +29,6 @@ Optional per-vehicle combined fuel tank capacity in litres. Gauge design unchang
 
 ## v0.9-alpha
 Tank-balance consumption: previous recorded post-fill contents + all intervening fuel purchases − ending recorded contents. Uses odometer distance and capacity; weighted nonoverlapping interval average, clearly labelled estimated where a partial gauge endpoint is used. Existing full-to-full statistics remain independent. Reject negative/nonpositive balances, implausible ending fill and capacity changes; no inferred live fuel. Capacity saved per new fuel entry, older entries fall back to configured capacity. History and CSV show interval results. Simulated tests for partial, full, missing gauge readings, and invalid balances passed. Device QA pending.
+
+## v0.10-alpha
+Optional independent pump number for fuel and AdBlue, visible in history and included in JSON/CSV. Older records migrate to empty pump values. No private fleet records in the repository. Tested schema migration and separate pump fields; device QA pending.
