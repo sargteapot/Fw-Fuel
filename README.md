@@ -1,1 +1,13 @@
-# FW Fuel Tracker\n\nOffline Android alpha, using the Ford Walls Falcon Blue design. Build with JDK 17, Android SDK 35 and Gradle 8.9: `gradle :app:assembleDebug`. GitHub Actions uploads an APK artifact. Debug signing is not stable across runners; back up data before updating.\n\nFeatures: multiple vehicle profiles, independent fuel and AdBlue entries, odometer, manual location and optional GPS coordinates, fuel price and actual cost, full/partial/unknown tank status, full-to-full weighted economy, local storage, edit/delete and JSON backup/merge plus CSV export. No network access or personal records in source.\n\nHistorical entries with unknown full/partial status are not used for newly calculated economy; imported recorded values are shown separately. Backup schema is version 1 with vehicles, entries and selected vehicle ID.\n
+# FW Fuel Tracker
+
+Offline-first Android alpha, Falcon Blue. Build with JDK 17, Android SDK 35 and Gradle 8.9: `gradle :app:assembleDebug`.
+
+Features: multiple vehicles, independent fuel/AdBlue logs, odometer, optional GPS, costs, full-to-full consumption, editing, JSON backup and CSV export. No personal records in this repository. Import the private Drive-derived backup separately. Historical economy is labelled as imported; unknown fills do not enter new measured full-to-full calculations.
+
+## Automatic updates and signing
+The app checks the official GitHub latest release on launch, at most daily after a successful check, and manually in Garage. It compares the version code embedded in the signed APK asset filename. Newer releases prompt the user to download and approve installation in Android. No fuel data is transmitted. No unattended install or background polling.
+
+Before distributing the first production APK, configure repository Actions secrets FW_KEYSTORE_BASE64, FW_KEYSTORE_PASSWORD, FW_KEY_ALIAS and FW_KEY_PASSWORD using the permanent FW signing key (never commit it). GitHub Actions builds a debug artifact on each push. The Publish signed FW Fuel workflow verifies signing and publishes a signed versioned APK when manually dispatched or when .github/release-request.txt changes. Bump versionCode and versionName and update the request as vVERSION:CODE for each release. Debug APK signatures may differ across runners and cannot be upgraded to differently signed release APKs; export/import data if switching.
+
+## FW app baseline for future projects
+Include automatic version checks and manual check control, consistent package ID and permanent signing, a versioned signed release pipeline, offline functionality where possible, private backups and import/export from the first build. Never commit personal user data or signing secrets.
