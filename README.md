@@ -1,6 +1,6 @@
 # FW Fuel Tracker
 
-Offline-first Android alpha, Falcon Blue. Build with JDK 17, Android SDK 35 and Gradle 8.9: `gradle :app:assembleDebug`.
+Offline-first Android alpha, Falcon Blue with the supplied orange FW Fuel Tracking product icon. The launcher and header use a square, reduced-size crop of the original raster artwork from the owner’s ChatGPT library; the original remains unchanged. Build with JDK 17, Android SDK 35 and Gradle 8.9: `gradle :app:assembleDebug`.
 
 Features: multiple vehicles, independent fuel/AdBlue logs, odometer, optional GPS, costs, full-to-full consumption, editing, JSON backup and CSV export. No personal records in this repository. Import the private Drive-derived backup separately. Historical economy is labelled as imported; unknown fills do not enter new measured full-to-full calculations.
 
