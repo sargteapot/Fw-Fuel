@@ -35,3 +35,6 @@ Optional independent pump number for fuel and AdBlue, visible in history and inc
 
 ## v0.11-alpha
 Separate optional AdBlue tank capacity visible when AdBlue is enabled, preserved when disabled. AdBlue gauge estimates litres/space, independent tank-balance consumption, history and CSV; no diesel capacity applied to AdBlue. Existing entries without capacity use the configured AdBlue capacity; full-to-full remains independent. No assumed capacity. Simulated migration and consumption tests passed; device QA pending.
+
+## v0.12-alpha
+Per-vehicle Odo only, Hubo only, or both; choose which source drives all full-to-full, tank balance, AdBlue, and interval CSV calculations. Missing source never substituted from the other meter. Both readings stored independently; paired distance variance shown on overview. Legacy transport workbook import notes with explicit Hubodometer values migrate into structured readings automatically, enabling both by default while keeping Odo as calculation source. Other vehicles default to Odo. Historical imported Odo estimates are not used when Hubo selected. Existing settings/history preserved. Simulated migration and independent distance tests passed; device QA pending.
