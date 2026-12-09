@@ -38,3 +38,6 @@ Separate optional AdBlue tank capacity visible when AdBlue is enabled, preserved
 
 ## v0.12-alpha
 Per-vehicle Odo only, Hubo only, or both; choose which source drives all full-to-full, tank balance, AdBlue, and interval CSV calculations. Missing source never substituted from the other meter. Both readings stored independently; paired distance variance shown on overview. Legacy transport workbook import notes with explicit Hubodometer values migrate into structured readings automatically, enabling both by default while keeping Odo as calculation source. Other vehicles default to Odo. Historical imported Odo estimates are not used when Hubo selected. Existing settings/history preserved. Simulated migration and independent distance tests passed; device QA pending.
+
+## v0.13-alpha
+Garage → Stats settings: independent per-vehicle overview switches for all metric tiles and recent activity, show/hide all. Empty sections are hidden, add-fill remains available. Preferences persist in JSON backups and vehicle edits; old backups default to all on. Average km/day uses selected Odo/Hubo difference divided by elapsed local calendar days between first and latest valid readings, including non-driving days; same-day/insufficient readings and decreasing counters yield no result. No data deletion. Simulated calculation and visibility tests passed; device QA pending.
