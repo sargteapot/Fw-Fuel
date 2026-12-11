@@ -6,3 +6,5 @@ First release workflow compiled/tested successfully and apksigner reported expec
 0.15-alpha: v2 projection independently selects latest chronological valid odometer and hubodometer (unknown -1), retains selected economy source metadata. v1 maintained for compatibility only. Fleet should use v2 and never treat hubodometer as odometer. Same mutual trust; no extra data or writes. Tests expanded, release pending.
 
 0.16-alpha: saved named payment profiles with per-litre discounts, per-fill card/discount snapshot, optional pump gross total, actual paid override, live estimate, net costs in stats, CSV fields and backward-compatible JSON profile merge. No card numbers or PINs; card selection manual, no NFC/payment integration. Test release pending.
+
+0.17-alpha: pump total, actual paid and unit price independently optional, even when a card discount is selected. Blank cost remains null (not zero); actual paid takes priority, otherwise calculate from gross or unit price; nominal saving may be known independently. Tests cover both blanks, actual only, genuine zero. Existing cost stats propagate unknown amounts. Release pending.
