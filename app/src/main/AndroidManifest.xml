@@ -3,7 +3,7 @@
 <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>
 <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
-<queries><package android:name="nz.co.fordwalls.fwfleet"/></queries>
+<queries><package android:name="nz.co.fordwalls.fwfleet"/><provider android:authorities="nz.co.fordwalls.fwfleet.fuel"/></queries>
 <application android:label="FW Fuel" android:icon="@drawable/fw_fuel_brand" android:allowBackup="false" android:theme="@android:style/Theme.Material.NoActionBar" android:usesCleartextTraffic="false">
 <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.updates" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/update_paths"/></provider>
 <provider android:name=".FleetProfilesProvider" android:authorities="nz.co.fordwalls.fwfuel.fleet" android:exported="true" android:grantUriPermissions="false"/>

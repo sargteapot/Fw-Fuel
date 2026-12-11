@@ -36,6 +36,7 @@ public class MainActivity extends Activity {
   updater=new AppUpdater(this,this::preUpdateBackup);
   handler.postDelayed(()->updater.startup(),1200);
  }
+ @Override protected void onResume(){super.onResume();if(web!=null)web.post(()->{if(web!=null&&!isDestroyed())web.evaluateJavascript("if(typeof fleetConnection==='function')fleetConnection(false)",null);});}
  private AppUpdater updater;
  private void preUpdateBackup(){
   String data=getSharedPreferences("fuel",MODE_PRIVATE).getString("data","");
@@ -51,6 +52,7 @@ public class MainActivity extends Activity {
  private void call(String name,String value){runOnUiThread(()->{if(web!=null&&!isDestroyed())web.evaluateJavascript("window."+name+"("+JSONObject.quote(value)+")",null);});}
  private void status(String msg){call("nativeStatus",msg);}
  public class Bridge {
+  @JavascriptInterface public String fleetProfiles(){return FleetGarageReader.read(MainActivity.this);}
   @JavascriptInterface public void checkUpdates(){runOnUiThread(()->updater.settings());}
   @JavascriptInterface public void exportRecovery(){runOnUiThread(()->{try{android.util.AtomicFile file=new android.util.AtomicFile(new File(getFilesDir(),"pre-update-recovery.json"));String snapshot=new String(file.readFully(),StandardCharsets.UTF_8);new JSONObject(snapshot);new Bridge().exportFile(snapshot,"FW-Fuel-pre-update-recovery.json","application/json");}catch(Exception e){status("No readable pre-update recovery snapshot.");}});}
   @JavascriptInterface public String load(){return getSharedPreferences("fuel",MODE_PRIVATE).getString("data","");}
