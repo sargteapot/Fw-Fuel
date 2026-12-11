@@ -4,3 +4,5 @@
 First release workflow compiled/tested successfully and apksigner reported expected certificate but the check expected a legacy output label. Updated parser accepts both labels, still requires exact expected unique certificate digest and successful verification. Retrying same unpublished version. No secret changes.
 
 0.15-alpha: v2 projection independently selects latest chronological valid odometer and hubodometer (unknown -1), retains selected economy source metadata. v1 maintained for compatibility only. Fleet should use v2 and never treat hubodometer as odometer. Same mutual trust; no extra data or writes. Tests expanded, release pending.
+
+0.16-alpha: saved named payment profiles with per-litre discounts, per-fill card/discount snapshot, optional pump gross total, actual paid override, live estimate, net costs in stats, CSV fields and backward-compatible JSON profile merge. No card numbers or PINs; card selection manual, no NFC/payment integration. Test release pending.
