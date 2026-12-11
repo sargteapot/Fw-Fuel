@@ -48,6 +48,7 @@ jobs:
           FW_KEY_ALIAS: ${{ secrets.FW_KEY_ALIAS }}
           FW_KEY_PASSWORD: ${{ secrets.FW_KEY_PASSWORD }}
         run: |
+          set -euo pipefail
           umask 077
           export FW_KEYSTORE="$RUNNER_TEMP/fw-fuel.jks"
           trap 'rm -f "$FW_KEYSTORE"' EXIT
@@ -57,7 +58,7 @@ jobs:
           tools=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
           test -n "$tools"
           "$tools" verify --verbose --print-certs "$RUNNER_TEMP/FW-Fuel-$CODE.apk" | tee "$RUNNER_TEMP/fuel-cert.txt"
-          test "$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/fuel-cert.txt")" = 964e9bdd82892581f2fcb6b5e54a54e4b9764d199bb66205c58f4340a0d238c3
+          test "$(sed -nE 's/^(Signer #[0-9]+|V[0-9]+ Signer:?) certificate SHA-256 digest: ([a-fA-F0-9]{64})$/\2/p' "$RUNNER_TEMP/fuel-cert.txt" | tr '[:upper:]' '[:lower:]' | sort -u)" = 964e9bdd82892581f2fcb6b5e54a54e4b9764d199bb66205c58f4340a0d238c3
       - name: Publish signed APK
         env:
           GH_TOKEN: ${{ github.token }}
