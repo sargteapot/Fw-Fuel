@@ -52,11 +52,12 @@ jobs:
           export FW_KEYSTORE="$RUNNER_TEMP/fw-fuel.jks"
           trap 'rm -f "$FW_KEYSTORE"' EXIT
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$FW_KEYSTORE"
-          gradle --no-daemon :app:assembleRelease
+          gradle --no-daemon :app:testDebugUnitTest :app:assembleRelease
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/FW-Fuel-$CODE.apk"
           tools=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
           test -n "$tools"
-          "$tools" verify --verbose --print-certs "$RUNNER_TEMP/FW-Fuel-$CODE.apk"
+          "$tools" verify --verbose --print-certs "$RUNNER_TEMP/FW-Fuel-$CODE.apk" | tee "$RUNNER_TEMP/fuel-cert.txt"
+          test "$(sed -n 's/^Signer #1 certificate SHA-256 digest: //p' "$RUNNER_TEMP/fuel-cert.txt")" = 964e9bdd82892581f2fcb6b5e54a54e4b9764d199bb66205c58f4340a0d238c3
       - name: Publish signed APK
         env:
           GH_TOKEN: ${{ github.token }}

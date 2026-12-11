@@ -1,0 +1,2 @@
+# Local FW Fleet profile bridge
+0.14-alpha adds read-only ContentProvider, exact Fleet package, calling UID and current permanent signer pin; no writes, no fuel history, locations, notes, cloud or shared storage. Returns only source ID, name, registration, fleet number, configured distance source, latest valid chronological reading (rounded whole km; -1 if unknown). Never changes Fuel preferences. Fleet must independently verify Fuel certificate and ask consent. Fuel's existing permanent signer is checked by release CI. Device cross-app tests pending.
