@@ -11,6 +11,7 @@ import java.security.MessageDigest;
 public final class FleetProfilesProvider extends ContentProvider {
     private static final String PEER="nz.co.fordwalls.fwfleet", PIN="26ec57942a7cf4abfb53cb2893582e9c5dfefb8ade426fb489577c5fc7d45f48";
     private static final Uri ENDPOINT=Uri.parse("content://nz.co.fordwalls.fwfuel.fleet/profiles/v1");
+    private static final Uri FILLS=Uri.parse("content://nz.co.fordwalls.fwfuel.fleet/fills/v1");
     private static final Uri V2=Uri.parse("content://nz.co.fordwalls.fwfuel.fleet/profiles/v2");
     private static final String[] V2_COLUMNS={"source_id","name","registration","fleet","meter","odometer","hubodometer"};
     private static final String[] COLUMNS={"source_id","name","registration","fleet","meter","reading"};
@@ -29,7 +30,8 @@ public final class FleetProfilesProvider extends ContentProvider {
         }catch(Exception e){throw new SecurityException("Only permanently signed FW Fleet may read profiles");}
     }
     @Override public Cursor query(Uri uri,String[] projection,String selection,String[] args,String sort){
-        authorise();boolean v2=V2.equals(uri);if((!v2&&!ENDPOINT.equals(uri))||projection!=null||selection!=null||args!=null||sort!=null)throw new IllegalArgumentException("Unsupported profile query");
+        authorise();if(FILLS.equals(uri)){if(projection!=null||selection!=null||args!=null||sort!=null)throw new IllegalArgumentException("Unsupported fill query");try{MatrixCursor rows=new MatrixCursor(FleetFillSnapshot.COLUMNS);for(Object[] row:FleetFillSnapshot.read(getContext().getSharedPreferences("fuel",Context.MODE_PRIVATE).getString("data","")))rows.addRow(row);return rows;}catch(org.json.JSONException e){throw new IllegalStateException("Fuel history unavailable");}}
+        boolean v2=V2.equals(uri);if((!v2&&!ENDPOINT.equals(uri))||projection!=null||selection!=null||args!=null||sort!=null)throw new IllegalArgumentException("Unsupported profile query");
         try{
             MatrixCursor cursor=new MatrixCursor(v2?V2_COLUMNS:COLUMNS);
             for(FleetProfileSnapshot.Profile p:FleetProfileSnapshot.read(getContext().getSharedPreferences("fuel",Context.MODE_PRIVATE).getString("data","")))
@@ -37,7 +39,7 @@ public final class FleetProfilesProvider extends ContentProvider {
             return cursor;
         }catch(org.json.JSONException e){throw new IllegalStateException("Fuel profiles unavailable");}
     }
-    @Override public String getType(Uri uri){authorise();if(!ENDPOINT.equals(uri)&&!V2.equals(uri))throw new IllegalArgumentException();return "vnd.android.cursor.dir/vnd.fw.vehicle-profile";}
+    @Override public String getType(Uri uri){authorise();if(FILLS.equals(uri))return "vnd.android.cursor.dir/vnd.fw.fuel-fill";if(!ENDPOINT.equals(uri)&&!V2.equals(uri))throw new IllegalArgumentException();return "vnd.android.cursor.dir/vnd.fw.vehicle-profile";}
     @Override public Uri insert(Uri uri,ContentValues values){throw new SecurityException("Read only");}
     @Override public int update(Uri uri,ContentValues values,String where,String[] args){throw new SecurityException("Read only");}
     @Override public int delete(Uri uri,String where,String[] args){throw new SecurityException("Read only");}
