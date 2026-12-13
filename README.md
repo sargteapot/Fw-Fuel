@@ -41,3 +41,6 @@ Per-vehicle Odo only, Hubo only, or both; choose which source drives all full-to
 
 ## v0.13-alpha
 Garage → Stats settings: independent per-vehicle overview switches for all metric tiles and recent activity, show/hide all. Empty sections are hidden, add-fill remains available. Preferences persist in JSON backups and vehicle edits; old backups default to all on. Average km/day uses selected Odo/Hubo difference divided by elapsed local calendar days between first and latest valid readings, including non-driving days; same-day/insufficient readings and decreasing counters yield no result. No data deletion. Simulated calculation and visibility tests passed; device QA pending.
+
+## v0.26-alpha — FW Spend link
+Read-only local provider for permanently signed FW Spend. Lists vehicle identities/labels and returns only requested vehicles' fill IDs, date, paid cents, fuel kind, quantity and station. No GPS, payment-card labels, notes, or write access. Spend independently selects personal vehicles; no automatic inclusion of work vehicles. Unknown or zero paid costs are excluded by Spend. Device inter-app security and import tests pending.
