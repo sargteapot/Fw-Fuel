@@ -52,7 +52,7 @@ final class ReportWorkbook {
  static void write(Report report,OutputStream target)throws IOException{
   try(ZipOutputStream z=new ZipOutputStream(target)){
    StringBuilder types=new StringBuilder("<Types xmlns=\""+T+"\"><Default Extension=\"rels\" ContentType=\"application/vnd.openxmlformats-package.relationships+xml\"/><Default Extension=\"xml\" ContentType=\"application/xml\"/><Override PartName=\"/xl/workbook.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml\"/><Override PartName=\"/xl/styles.xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml\"/>");
-   StringBuilder book=new StringBuilder("<workbook xmlns=\""+NS+"\" xmlns:r=\""+R+"\"><sheets>"),rels=new StringBuilder("<Relationships xmlns=\""+P+"\">");
+   StringBuilder book=new StringBuilder("<workbook xmlns=\""+NS+"\" xmlns:r=\""+R+"\"><bookViews><workbookView/></bookViews><sheets>"),rels=new StringBuilder("<Relationships xmlns=\""+P+"\">");
    int n=0;for(Sheet sheet:report.sheets()){
     n++;types.append("<Override PartName=\"/xl/worksheets/sheet"+n+".xml\" ContentType=\"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml\"/>");
     book.append("<sheet name=\""+esc(sheet.name())+"\" sheetId=\""+n+"\" r:id=\"rId"+n+"\"/>");rels.append("<Relationship Id=\"rId"+n+"\" Type=\""+R+"/worksheet\" Target=\"worksheets/sheet"+n+".xml\"/>");

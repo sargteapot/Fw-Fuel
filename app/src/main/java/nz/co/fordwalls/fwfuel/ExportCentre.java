@@ -20,12 +20,16 @@ final class ExportCentre {
  void show(){
   if(working||pending!=null){toast("Finish the current export first.");return;}
   new AlertDialog.Builder(a).setTitle("Export centre")
-   .setMessage("Excel: "+prefs.getString("excel_at","Never")+"\nChatGPT: "+prefs.getString("chat_at","Never")+"\nVehicle profiles included as reference every time.")
-   .setItems(new String[]{"Save Excel workbook","Share workbook to ChatGPT","Save workbook for ChatGPT","Confirm last ChatGPT handoff","Reset checkpoints"},(d,i)->{
+   .setItems(new String[]{"Save Excel workbook\nLast: "+checkpointDate("excel"),"Share workbook to ChatGPT\nLast confirmed: "+checkpointDate("chat"),"Save workbook for ChatGPT","Confirm last ChatGPT handoff","Reset checkpoints"},(d,i)->{
     if(i==3){confirmChat();return;}if(i==4){new AlertDialog.Builder(a).setTitle("Reset export checkpoints?").setMessage("All records will count as new. Your actual data is unaffected.").setPositiveButton("Reset",(x,y)->{prefs.edit().clear().commit();toast("Checkpoints reset.");}).setNegativeButton("Cancel",null).show();return;}
     if(i!=0&&prefs.contains("chat_pending_ids")){toast("Confirm or discard your previous ChatGPT handoff first.");confirmChat();return;}
     choose(i==0?"excel":"chat",i==1);
    }).setNegativeButton("Close",null).show();
+ }
+ private String checkpointDate(String dest){
+  String value=prefs.getString(dest+"_at","");
+  if(value.isEmpty())return "Never";
+  try{return java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.MEDIUM,java.text.DateFormat.SHORT).format(java.util.Date.from(Instant.parse(value)));}catch(Exception e){return value;}
  }
  private void choose(String dest,boolean share){
   new AlertDialog.Builder(a).setTitle("Which records?").setItems(new String[]{"All records","New entries since last export","New and edited entries since last export"},(d,i)->{
