@@ -43,6 +43,7 @@ jobs:
           node --check /tmp/fw-fuel.js
           node tests/fuel-discounts.cjs
           node tests/fleet-reverse.cjs
+          node tests/fuel-trends.cjs
       - name: Build signed release
         env:
           KEYSTORE_B64: ${{ secrets.FW_KEYSTORE_BASE64 }}
