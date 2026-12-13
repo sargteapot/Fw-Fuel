@@ -18,3 +18,5 @@ First release workflow compiled/tested successfully and apksigner reported expec
 - Export UI follow-up 0.21-alpha: avoid mixing AlertDialog message and list; checkpoints appear under destination options in device-local time; explicit workbook view for frozen headers. Supersedes prior export candidate. No data migration. Device acceptance still required.
 
 - Owner screenshot shows browser file:// fuel-card prompts; 0.22-alpha replaces add/edit/remove prompts with themed inline card form, nickname and optional zero discount, live example, duplicate nickname validation, clear removal confirmation. Historic fill/card snapshots untouched. Release test pending.
+
+- 0.23-alpha audits numeric keyboard hints for all number fields, explicitly sets decimal mode for missing discount and gross fields, adds Next hints for number inputs. Odo/hubo integer mode retained, litre/cost/tank/discount decimals retained. Text identifiers and nicknames unchanged. No data migration; actual WebView/keyboard appearance depends on Android IME. Build/device test pending.
