@@ -7,3 +7,14 @@ const list=[a,a,{id:'b',kind:'Diesel',date:at(11,2),litres:30,paid:30},{id:'c',k
 const rows=ctx.monthlyPurchases(list,'Diesel',3,0,now);
 assert.equal(rows[0].spend,null);assert.equal(rows[1].spend,0);assert.equal(rows[2].volume,50);assert.equal(rows[2].spend,50);assert.equal(rows[2].price,1.25);assert.equal(rows[2].missing,1);assert.equal(rows[2].count,3);
 console.log('Monthly purchase trend tests passed');
+
+ctx.isFuel=k=>k!=='AdBlue';
+vm.runInContext(s.slice(s.indexOf('function intervals('),s.indexOf('function intervals(')+s.slice(s.indexOf('function intervals(')).indexOf('\n')),ctx);
+const fill=(id,odo,full,litres,day,kind='Diesel')=>({id,odo,full,litres,date:day,kind});
+const start=fill('start',1000,'full',80,at(10,30)),partial=fill('half',1100,'partial',10,at(11,3)),finish=fill('end',1300,'full',20,at(11,4));
+const view=x=>ctx.measuredRuns(x,ctx.monthKey(now),ctx.monthKey(now),now);
+const runs=view([start,partial,partial,fill('ad',1200,'full',40,at(11,3),'AdBlue'),finish]);
+assert.equal(runs.length,1);assert.equal(runs[0].km,300);assert.equal(runs[0].litres,30);
+for (const bad of [{odo:null},{full:'unknown'},{odo:900}])assert.equal(view([start,{...partial,...bad},finish]).length,0);
+assert.equal(view([start,partial]).length,0);assert.equal(view([start,{...finish,date:at(11,29)}]).length,0);
+console.log('Full-to-full interval checks passed');

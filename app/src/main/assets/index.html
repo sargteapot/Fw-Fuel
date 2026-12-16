@@ -89,6 +89,24 @@ function monthlyPurchases(list,kind,months,offset,now){
  }
  return buckets.map(b=>({...b,spend:b.pricedLitres>0?b.paid:null,price:b.pricedLitres>0?b.paid/b.pricedLitres:null,volume:b.count?b.litres:null}));
 }
+function measuredRuns(list,first,last,now){
+ const ends=new Map(),fuel=[];
+ for(const e of list){
+  if(!isFuel(e.kind)||ends.has(e.id)||!(Date.parse(e.date)<=now.getTime()))continue;
+  ends.set(e.id,new Date(e.date));fuel.push(e);
+ }
+ return intervals(fuel).map(i=>({...i,day:ends.get(i.end)}))
+  .filter(i=>monthKey(i.day)>=first&&monthKey(i.day)<=last);
+}
+function measuredPanel(v,list,first,last){
+ const runs=measuredRuns(meterRows(list,v),first,last,new Date());
+ const km=runs.reduce((n,i)=>n+i.km,0),volume=runs.reduce((n,i)=>n+i.litres,0);
+ return '<details class="panel"><summary>Full-to-full consumption · all fuel grades</summary>'+
+  '<p>Intervals ending in this period use the '+esc(meterName(meterSource(v)))+'. Partial fills count between full tanks. Missing readings and unknown fill levels interrupt measurement.</p>'+
+  (km?'<strong>'+fmt(volume*100/km,2)+' L/100 km · '+fmt(volume,2)+' L over '+fmt(km,0)+' km</strong>'+
+   runs.reverse().map(i=>'<div class="record"><strong>'+esc(i.day.toLocaleDateString())+'</strong><p>'+fmt(i.litres,2)+' L over '+fmt(i.km,0)+' km · '+fmt(i.litres*100/i.km,2)+' L/100 km</p></div>').join(''):
+   '<p>No complete intervals. Record full tanks with increasing readings.</p>')+'</details>';
+}
 function trendDate(k){return new Date(Math.floor(k/12),k%12,1);}
 function trendLabel(k){return trendDate(k).toLocaleDateString(undefined,{month:'short',year:'2-digit'});}
 function trendValue(v,metric){return v==null?'Not recorded':metric==='price'?('$'+fmt(v,3)):metric==='spend'?money(v):fmt(v,1)+' L';}
@@ -118,6 +136,7 @@ function trends(){
  $('main').innerHTML=selector()+'<div class="eyebrow">Recorded purchases</div><h1>Fuel trends</h1><p>Monthly history for '+esc(v.name)+'. Each fuel or fluid is shown separately.</p>'+
  '<div class="panel"><label>Fuel / fluid</label><select onchange="trendKind=this.value;trends()">'+(types.length?types.map(k=>'<option value="'+esc(k)+'" '+(k===trendKind?'selected':'')+'>'+esc(label(k))+'</option>').join(''):'<option>No recorded fills</option>')+'</select>'+
  '<label>Period</label><select onchange="trendMonths=Number(this.value);trendOffset=0;trends()">'+[3,6,12].map(n=>'<option value="'+n+'" '+(n===trendMonths?'selected':'')+'>'+n+' months</option>').join('')+'</select><div class="actions"><button onclick="trendOffset+=trendMonths;trends()">Earlier</button><button '+(trendOffset===0?'disabled':'')+' onclick="trendOffset=Math.max(0,trendOffset-trendMonths);trends()">Later</button></div><p class="hint">'+esc(trendLabel(first.key)+' – '+trendLabel(last.key))+(trendOffset===0?' · current month incomplete':'')+'</p></div>'+
+ measuredPanel(v,all,first.key,last.key)+
  trendChart(rows,'price','Average paid per litre · NZD/L','Volume-weighted actual paid price, including discounts. Months with missing payments use priced litres only (hollow points / dashed lines).')+
  trendChart(rows,'spend','Monthly expenditure · NZD','Known recorded payments only. Faded bars indicate missing payments; a gap means no recorded value.')+
  trendChart(rows,'volume','Monthly fuel purchased · L','All recorded litres, including purchases without a recorded payment. Purchases are not measured consumption.')+

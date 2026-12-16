@@ -32,8 +32,8 @@ public final class SpendFuelProvider extends ContentProvider {
             }
             if(FILLS.equals(uri)&&args!=null&&args.length>0&&args.length<=500){
                 Set<String> selected=new HashSet<>();for(String id:args){if(id==null||id.isEmpty()||id.length()>100||!selected.add(id))throw new IllegalArgumentException("Invalid vehicle selection");}
-                MatrixCursor c=new MatrixCursor(new String[]{"source_id","vehicle_id","time","paid_cents","kind","ml","station"});
-                for(Object[] row:FleetFillSnapshot.read(raw))if(selected.contains((String)row[1]))c.addRow(new Object[]{row[0],row[1],row[2],row[8],row[6],row[5],row[13]});return c;
+                MatrixCursor c=new MatrixCursor(new String[]{"source_id","vehicle_id","time","paid_cents","kind","ml","station","actual_override"});
+                for(Object[] row:FleetFillSnapshot.read(raw))if(selected.contains((String)row[1]))c.addRow(new Object[]{row[0],row[1],row[2],row[8],row[6],row[5],row[13],row[11]});return c;
             }
             throw new IllegalArgumentException("Unsupported endpoint");
         }catch(org.json.JSONException e){throw new IllegalStateException("Fuel data unavailable");}
